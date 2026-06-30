@@ -6,17 +6,8 @@ const QuestionCard = ({ question, index }) => {
   const [answer, setAnswer] = useState('');
   const [isSaved, setIsSaved] = useState(false);
 
-  useEffect(() => {
-    const saved = localStorage.getItem(`question-${index}`);
-    if (saved) {
-      setAnswer(saved);
-      setIsSaved(true);
-    }
-  }, [index]);
-
   const handleSave = () => {
     if (answer.trim() !== '') {
-      localStorage.setItem(`question-${index}`, answer);
       setIsSaved(true);
       sendEmail('New Answer Saved', { question, answer });
     }
